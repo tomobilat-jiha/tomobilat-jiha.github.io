@@ -798,3 +798,26 @@ body{background:#0a0a0c}
 @media (max-width:400px){ .want-row{grid-template-columns:1fr} .tool-btn{min-width:0;font-size:12.5px;padding:9px 10px} }
 
 [hidden]{display:none !important}
+
+/* ---------- favourite button: 34px circle, 40px tap target ---------- */
+.car-media .fav-btn{position:absolute;top:5px;inset-inline-end:5px;z-index:3;width:40px;height:40px;padding:0;border:0;
+  background:transparent;display:grid;place-items:center;cursor:pointer;isolation:isolate;
+  font-family:var(--body);font-size:17px;line-height:1;color:#fff;-webkit-tap-highlight-color:transparent}
+.car-media .fav-btn::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:50%;
+  background:rgba(10,13,15,.52);border:1px solid rgba(255,255,255,.30);
+  box-shadow:0 3px 10px rgba(0,0,0,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:transform .12s ease, background .12s ease, border-color .12s ease}
+.car-media .fav-btn:hover::before{background:rgba(10,13,15,.68);border-color:rgba(255,255,255,.46)}
+.car-media .fav-btn:active::before{transform:scale(.9)}
+.car-media .fav-btn:focus-visible{outline:none}
+.car-media .fav-btn:focus-visible::before{box-shadow:0 0 0 3px rgba(212,175,55,.6), 0 3px 10px rgba(0,0,0,.38);border-color:rgba(212,175,55,.85)}
+.car-media .fav-btn.on{color:#d4af37}
+.car-media .fav-btn.on::before{background:rgba(10,13,15,.62);border-color:rgba(212,175,55,.45)}
+.fav-btn.fav-inline{position:relative;width:40px;height:40px;border:0;background:transparent;display:grid;place-items:center;
+  isolation:isolate;font-size:19px;line-height:1;color:#fff;cursor:pointer;flex:0 0 40px;padding:0}
+.fav-btn.fav-inline::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:50%;
+  background:rgba(10,13,15,.5);border:1px solid rgba(255,255,255,.26);transition:transform .12s ease}
+.fav-btn.fav-inline:active::before{transform:scale(.9)}
+.fav-btn.fav-inline:focus-visible{outline:none}
+.fav-btn.fav-inline:focus-visible::before{box-shadow:0 0 0 3px rgba(212,175,55,.6)}
+.fav-btn.fav-inline.on{color:#d4af37}
