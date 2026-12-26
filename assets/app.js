@@ -450,4 +450,63 @@
     });
   }
   renderFavs();
+
+  /* ---------- phone: tap opens a call / WhatsApp chooser ---------- */
+  var phoneSheetEl = null, phoneTrigger = null;
+  function buildPhoneSheet(){
+    if (phoneSheetEl) return phoneSheetEl;
+    var num = (window.D && D.phone) ? D.phone : '212663002764';
+    var pretty = (window.D && D.phonePretty) ? D.phonePretty : '0663 002 764';
+    var waText = 'سلام، بغيت نسول على طوموبيلة ف«طوموبيلات الجهة».';
+    var el = document.createElement('div');
+    el.id = 'phoneSheet';
+    el.className = 'psheet';
+    el.setAttribute('hidden', '');
+    el.innerHTML =
+      '<div class="psheet-back" data-psheet-close></div>' +
+      '<div class="psheet-card" role="dialog" aria-modal="true" aria-labelledby="psheetTitle">' +
+        '<div class="psheet-grip"></div>' +
+        '<div class="psheet-head"><b id="psheetTitle">كيفاش تحب تتواصل؟</b><span dir="ltr">' + pretty + '</span></div>' +
+        '<a class="psheet-opt" href="tel:' + num + '">' +
+          '<span class="psheet-ico ico-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h3l2 5-2 1a12 12 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg></span>' +
+          '<span class="psheet-txt"><b>اتصال</b><em>عيّط مباشرة على طوموبيلات الجهة</em></span>' +
+        '</a>' +
+        '<a class="psheet-opt" href="https://wa.me/' + num + '?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener">' +
+          '<span class="psheet-ico ico-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2A9.9 9.9 0 0 0 3.6 17.1L2 22l5.05-1.55A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 0 1 0 16.2 8 8 0 0 1-4.1-1.12l-.3-.18-3 .92.93-2.92-.19-.31A8.1 8.1 0 0 1 12.04 3.8zm-3.2 4c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.42 1.02 2.58.13.17 1.73 2.78 4.2 3.8 2.06.85 2.48.68 2.93.64.45-.04 1.45-.6 1.65-1.17.2-.58.2-1.07.14-1.17-.06-.1-.23-.16-.48-.29-.25-.12-1.45-.72-1.68-.8-.23-.08-.4-.12-.56.13-.17.25-.65.82-.8.99-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.5z"/></svg></span>' +
+          '<span class="psheet-txt"><b>واتساب</b><em>صيفط رسالة على واتساب</em></span>' +
+        '</a>' +
+        '<button class="psheet-cancel" type="button" data-psheet-close>إلغاء</button>' +
+      '</div>';
+    document.body.appendChild(el);
+    phoneSheetEl = el;
+    el.addEventListener('click', function(ev){
+      if (ev.target.closest('[data-psheet-close]')) closePhoneSheet();
+    });
+    return el;
+  }
+  function openPhoneSheet(trigger){
+    var el = buildPhoneSheet();
+    phoneTrigger = trigger || null;
+    el.removeAttribute('hidden');
+    document.documentElement.classList.add('psheet-open');
+    var first = el.querySelector('.psheet-opt');
+    if (first) first.focus();
+  }
+  function closePhoneSheet(){
+    if (!phoneSheetEl) return;
+    phoneSheetEl.setAttribute('hidden', '');
+    document.documentElement.classList.remove('psheet-open');
+    if (phoneTrigger && phoneTrigger.focus) phoneTrigger.focus();
+    phoneTrigger = null;
+  }
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' && phoneSheetEl && !phoneSheetEl.hasAttribute('hidden')) closePhoneSheet();
+  });
+  document.addEventListener('click', function(ev){
+    var t = ev.target.closest ? ev.target.closest('a.tb-phone, a.foot-phone') : null;
+    if (!t) return;
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
+    ev.preventDefault();
+    openPhoneSheet(t);
+  });
 })();
