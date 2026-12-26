@@ -92,18 +92,32 @@
   function waBtn(l, cls){
     return '<a class="wa-btn' + (cls ? ' ' + cls : '') + '" href="' + waLink(l) + '" target="_blank" rel="noopener">واتساب طوموبيلات الجهة</a>';
   }
+  function specList(l){
+    var items = [];
+    if (l.year) items.push(String(l.year));
+    if (has(l.km)) items.push(fmt(l.km) + ' كم');
+    if (l.fuel) items.push(l.fuel);
+    if (l.gear) items.push(l.gear);
+    if (!items.length) items.push('غير مذكور');
+    return '<ul class="car-specs">' + items.map(function(t){ return '<li class="spec">' + t + '</li>'; }).join('') + '</ul>';
+  }
   function rowHTML(l){
-    return '<div class="row">' +
-      '<div class="row-media"><img src="' + l.photo + '" alt="' + l.brand + ' ' + l.model + '" loading="lazy">' + favBtn(l.id) + '</div>' +
-      '<div class="row-body">' +
-        '<a class="row-hit" href="car.html?id=' + l.id + '">' +
-          '<div class="row-title">' + l.brand + ' ' + l.model + ' ' + l.year + '</div>' +
-          '<div class="row-meta">' + metaLine(l) + '</div>' +
-        '</a>' +
-        specs(l, true) +
-        '<div class="row-price">' + priceHTML(l) + '</div>' +
-        waBtn(l) +
-      '</div></div>';
+    var href = 'car.html?id=' + l.id;
+    return '<article class="car-card">' +
+      '<div class="car-media">' +
+        '<a class="car-media-link" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + l.photo + '" alt="' + l.brand + ' ' + l.model + '" loading="lazy"></a>' +
+        (has(l.city) ? '<span class="car-city">' + citySvg + l.city + '</span>' : '') +
+        favBtn(l.id) +
+      '</div>' +
+      '<div class="car-body">' +
+        '<div class="car-top">' +
+          '<h3 class="car-title"><a href="' + href + '">' + l.brand + ' ' + l.model + ' ' + l.year + '</a></h3>' +
+          '<span class="car-price">' + priceHTML(l) + '</span>' +
+        '</div>' +
+        specList(l) +
+        '<div class="car-actions">' + waBtn(l) +
+          '<a class="car-more" href="' + href + '">التفاصيل</a></div>' +
+      '</div></article>';
   }
   function featHTML(l){
     return '<div class="feat">' +
