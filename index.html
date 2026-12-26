@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طوموبيلات الجهة — شري وبيع طوموبيلة مستعملة فجهة بني ملال خنيفرة</title>
+<link rel="canonical" href="https://tomobilat-jiha.netlify.app/">
+<meta property="og:url" content="https://tomobilat-jiha.netlify.app/">
+<meta name="description" content="سوق الطوموبيلات المستعملة فجهة بني ملال خنيفرة: بني ملال، خنيفرة، أزيلال، الفقيه بن صالح، قصبة تادلة. إعلانات بالثمن والكيلومتراج، وتواصل مباشر مع البايع.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>جهة <b>بني ملال خنيفرة</b></span>
+  <a class="tb-phone" href="tel:212663002764"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h3l2 5-2 1a12 12 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>0663 002 764</a>
+</div></div>
+
+<header class="head"><div class="wrap">
+  <a class="brand" href="index.html">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#E3A93C" stroke-width="1.7"><path d="M4 16v-3l2-5h12l2 5v3"/><path d="M3 16h18v3h-3v-1H6v1H3z"/><circle cx="7.5" cy="16" r="1.4"/><circle cx="16.5" cy="16" r="1.4"/></svg></span>
+    <span><span class="brand-name">طوموبيلات الجهة</span><br><span class="brand-sub">بني ملال · خنيفرة</span></span>
+  </a>
+  <div class="head-actions">
+    <a class="icon-btn" href="results.html" aria-label="قلب"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+    <a class="btn btn-primary" href="#sell">بيع طوموبيلتك</a>
+  </div>
+</div></header>
+
+<section class="hero">
+  <div class="hero-bg"><picture><source media="(max-width:560px)" srcset="assets/photos/hero-user-mobile.jpg"><img src="assets/photos/hero-user.jpg" alt="طوموبيلات فالليل تحت ضو اللافتة"></picture></div>
+  <div class="hero-pattern"></div>
+  <div class="wrap hero-in">
+    <span class="hero-kicker"><span class="dot"></span> <span id="heroKicker">جهة بني ملال خنيفرة · تواصل مباشر بلا وسيط</span></span>
+    <h1>شري طوموبيلة <em>بثقة</em><br>فجهة بني ملال خنيفرة</h1>
+    <p class="lead">إعلانات حقيقية، بالثمن اللي كتبو البايع. الثمن باين من الأول، وواتساب طوموبيلات الجهة ديما معاك.</p>
+    <form class="searchbar" action="results.html" method="get">
+      <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+      <input name="q" placeholder="قلب على ماركة، موديل، ولا مدينة…" aria-label="قلب">
+      <button class="btn btn-primary" type="submit">قلب</button>
+    </form>
+    <div class="hero-chips">
+      <a href="results.html?fuel=كازوال">كازوال</a>
+      <a href="results.html?gear=أوتوماتيك">أوتوماتيك</a>
+      <a href="results.html?max=90000">أقل من 90.000 درهم</a>
+      <a href="results.html?body=suv">SUV</a>
+      <a href="results.html?body=sedan">سيدان</a>
+    </div>
+    </div>
+  </div>
+</section>
+<div class="ornament-strip" aria-hidden="true"></div>
+
+<main>
+<section class="sec" style="padding-top:8px;padding-bottom:2px"><div class="wrap">
+  <div class="sec-head"><div><h2>قلب حسب الماركة</h2><div class="sec-sub">اختار الماركة وشوف غير الإعلانات ديالها</div></div><a class="more" href="results.html">الكل ←</a></div>
+  <div class="brandrow" id="brandStrip"></div>
+</div></section>
+
+<section class="sec" style="padding-top:4px"><div class="wrap">
+  <div class="sec-head"><div><h2>مختارة هاد الأسبوع</h2><div class="sec-sub">إعلان واحد كنختاروه كل أسبوع، بالثمن والتفاصيل كاملين</div></div></div>
+  <div id="featured"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><h2>آخر الإعلانات</h2><div class="sec-sub">مرتبة حسب اللي تصيفط جديد</div></div><a class="more" href="results.html">شوف الكل ←</a></div>
+  <div class="list" id="homeList"></div>
+</div></section>
+
+
+<section class="why"><div class="wrap">
+  <h2>علاش تشري من هنا</h2>
+  <div class="sec-sub">ثلاثة ديال الحوايج اللي كيخليو الشرا ساهل ومضمون</div>
+  <div class="why-grid">
+    <div class="why-item"><div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div><b>الصورة والتفاصيل من البايع</b><span>كل إعلان فيه التصاور والمعلومات اللي عطا البايع، بلا زيادات وبلا تخمين.</span></div></div>
+    <div class="why-item"><div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 7h16v10H4z"/><path d="M8 7V5h8v2"/><circle cx="12" cy="12" r="2.4"/></svg></div>
+      <div><b>الثمن واضح من الأول</b><span>إلا كان الثمن مكتوب كنعرضوه، وإلا كتبنا ليك «الثمن بالتفاوض». ما كاينش «اتصل لمعرفة السعر».</span></div></div>
+    <div class="why-item"><div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 12l4-4 4 4-4 4z"/><path d="M13 12l4-4 4 4-4 4z"/></svg></div>
+      <div><b>واتساب طوموبيلات الجهة</b><span>صيفط لينا واتساب ونتا عارف الثمن، وحنا كنوصلوك مع مول الطوموبيلة.</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sell" id="sell">
+    <img class="sell-photo" src="assets/photos/sell-car.jpg" alt="طوموبيلة معروضة للبيع">
+    <div class="sell-body">
+      <h2>بيع طوموبيلتك ف 3 خطوات</h2>
+      <p>صيفط لينا التصاور والتفاصيل، حنا كنكتبو الإعلان وننشروه، ونتا كتجاوب على اللي كيتصل.</p>
+      <a class="btn btn-gold" href="https://wa.me/212663002764?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%A8%D9%8A%D8%B9%20%D8%B7%D9%88%D9%85%D9%88%D8%A8%D9%8A%D9%84%D8%AA%D9%8A">صيفط لينا فواتساب</a>
+      <div class="sell-steps"><span>1. صوّر</span><span>2. صيفط</span><span>3. ننشرو</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div><h2>المدن فالجهة</h2></div></div>
+  <div class="cities" id="citiesStrip"></div>
+</div></section>
+</main>
+
+<footer class="foot">
+  <div class="foot-orn"></div>
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#E3A93C" stroke-width="1.7"><path d="M4 16v-3l2-5h12l2 5v3"/><path d="M3 16h18v3h-3v-1H6v1H3z"/><circle cx="7.5" cy="16" r="1.4"/><circle cx="16.5" cy="16" r="1.4"/></svg></span>
+      <span><span class="brand-name">طوموبيلات الجهة</span><br><span class="brand-sub">بني ملال · خنيفرة</span></span>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>السيت</h4>
+        <a href="results.html">كل الطوموبيلات</a>
+        <a href="how.html">كيفاش كنخدمو</a>
+        <a href="#sell">بيع طوموبيلتك</a>
+      </div>
+      <div>
+        <h4>المدن</h4>
+        <div id="footCities"><a href="results.html?city=بني ملال">بني ملال</a></div>
+      </div>
+    </div>
+    <a class="foot-phone" href="tel:212663002764">0663 002 764</a>
+    <div class="foot-bottom">
+      طوموبيلات الجهة — سوق الطوموبيلات المستعملة فجهة بني ملال خنيفرة.<br>
+      التصاور والتفاصيل من البايعين. تأكد من الثمن والكيلومتراج قبل الشرا.
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
