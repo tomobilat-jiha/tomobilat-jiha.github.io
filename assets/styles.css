@@ -760,3 +760,41 @@ body{background:#0a0a0c}
 .car-media .fav-btn.on{background:rgba(255,95,114,.16);border-color:rgba(255,95,114,.55);color:#ff5f72}
 .fav-btn.fav-inline{font-size:26px}
 .fav-link{font-size:22px;line-height:1;color:#EBD9B8}
+
+/* ---------- car page tools, mini faq, faq page, wanted ---------- */
+.car-tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tool-btn{flex:1;min-width:130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+  background:rgba(216,166,60,.08);border:1px solid rgba(216,166,60,.34);color:#EBD9B8;border-radius:999px;
+  padding:10px 12px;font-size:13px;font-weight:600;font-family:var(--body);cursor:pointer}
+.tool-btn:hover{background:rgba(216,166,60,.16);border-color:rgba(216,166,60,.6);color:#fff}
+.tool-btn.sold{background:rgba(255,95,114,.08);border-color:rgba(255,95,114,.32);color:#F0C7CC}
+.tool-btn.sold:hover{background:rgba(255,95,114,.16);border-color:rgba(255,95,114,.6);color:#fff}
+.share-fb{margin-top:8px;background:#101d17;border:1px dashed rgba(216,166,60,.35);border-radius:var(--r-md);padding:10px}
+.share-fb input{width:100%;box-sizing:border-box;background:#0a0f0c;border:1px solid rgba(216,166,60,.25);border-radius:10px;
+  color:#C4BAA4;font-size:12px;padding:8px 10px;font-family:var(--body)}
+.share-fb-row{display:flex;gap:8px;margin-top:8px}
+.faq-mini{margin-top:12px;background:#101d17;border:1px solid rgba(216,166,60,.2);border-radius:var(--r-md);padding:14px}
+.faq-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.faq-head h3{margin:0;font-size:15.5px;color:#F3EADA}
+.faq-head a{font-size:12.5px;color:var(--gold);text-decoration:none;font-weight:600}
+.fq{padding:9px 0;border-top:1px solid rgba(216,166,60,.14)}
+.fq:first-of-type{border-top:0;padding-top:0}
+.fq b{display:block;font-size:13.5px;color:#F3EADA;font-weight:700}
+.fq span{display:block;margin-top:3px;font-size:12.5px;color:#A79E8A;line-height:1.75}
+.faq-item{background:#101d17;border:1px solid rgba(216,166,60,.2);border-radius:var(--r-md);padding:14px 16px;margin-bottom:10px}
+.faq-item b{display:block;font-size:14.5px;color:#F3EADA;font-weight:700;margin-bottom:5px}
+.faq-item p{margin:0;font-size:13.5px;color:#A79E8A;line-height:1.85}
+.want-note{background:rgba(216,166,60,.07);border:1px solid rgba(216,166,60,.28);border-radius:var(--r-md);padding:14px 16px;margin-bottom:14px}
+.want-note b{display:block;font-size:14px;color:#F3EADA}
+.want-note span{display:block;margin-top:4px;font-size:13px;color:#A79E8A;line-height:1.8}
+.want-form{background:#101d17;border:1px solid rgba(216,166,60,.22);border-radius:var(--r-md);padding:14px}
+.want-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.want-row:last-of-type{grid-template-columns:1fr}
+.want-form .sf-field span{font-size:12px;color:#A79E8A;display:block;margin-bottom:5px}
+.want-form .sf-field input,.want-form .sf-field select{width:100%;box-sizing:border-box;background:#0a0f0c;border:1px solid rgba(216,166,60,.25);
+  border-radius:10px;color:#F3EADA;font-family:var(--body);font-size:14px;padding:9px 10px}
+.want-form .sf-hint{margin:4px 0 10px;font-size:12px;color:#A79E8A}
+.want-form .sf-wa{display:block;text-align:center;margin-top:4px}
+@media (max-width:400px){ .want-row{grid-template-columns:1fr} .tool-btn{min-width:0;font-size:12.5px;padding:9px 10px} }
+
+[hidden]{display:none !important}

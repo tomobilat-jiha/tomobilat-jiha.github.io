@@ -305,6 +305,8 @@
     return out.slice(0, 4);
   }
 
+  function siteWa(text){ return 'https://wa.me/' + D.phone + '?text=' + encodeURIComponent(text); }
+
   /* ---------- detail ---------- */
   var det = document.getElementById('detail');
   if (det){
@@ -335,11 +337,54 @@
         '<p style="font-size:12.5px;color:#A79E8A;margin:10px 0 0">صيفط لينا واتساب على «طوموبيلات الجهة» ونتا عارف الثمن والتفاصيل، وحنا كنوصلوك مع مول الطوموبيلة. تأكد من الثمن والكيلومتراج قبل الشرا.</p></div>' +
       '<div class="tips" style="margin-top:12px"><h3>نصائح قبل ما تشري</h3><ul style="margin:6px 0 0;padding-inline-start:18px">' +
         '<li>شوف الكارت غريز والكيلومتراج بعينيك.</li><li>دير الفحص فميكانيسيان اللي كتختار.</li><li>ما تخلصش شي درهم قبل العقد والتوقيع.</li></ul></div>' +
+      '<div class="car-tools">' +
+        '<button class="tool-btn" type="button" id="shareBtn">مشاركة الإعلان</button>' +
+        '<a class="tool-btn sold" id="soldBtn" target="_blank" rel="noopener" href="' +
+          siteWa('السلام عليكم، بخصوص الطوموبيلة ' + l.brand + ' ' + l.model + ' ' + l.year + ' (رقم ' + l.id + ') فالموقع: تباعت. عافاك حيّد الإعلان.') + '">تباع / حيّد الإعلان</a>' +
+      '</div>' +
+      '<div class="share-fb" id="shareFallback" hidden>' +
+        '<input id="shareUrl" readonly value="' + (location.origin + location.pathname + '?id=' + l.id) + '">' +
+        '<div class="share-fb-row"><button class="tool-btn" type="button" id="copyBtn">نسخ الرابط</button>' +
+        '<a class="tool-btn" id="shareWaLink" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(l.brand + ' ' + l.model + ' ' + l.year + ' — ' + (location.origin + location.pathname + '?id=' + l.id)) + '">صيفط فواتساب</a></div>' +
+      '</div>' +
+      '<div class="faq-mini">' +
+        '<div class="faq-head"><h3>أسئلة كيتسولها المشترين</h3><a href="faq.html">كامل الأسئلة</a></div>' +
+        '<div class="fq"><b>واش الموطور مبدل؟</b><span>قارن رقم الموطور مع البطاقة الرمادية، وطلب من البايع الوثائق. الفحص عند ميكانيسيان كيبان فيه.</span></div>' +
+        '<div class="fq"><b>واش كاينة صباغة؟</b><span>شوف الفرق فاللون بين الأبواب والرفراف تحت الضو، وحس بالمغناطيس على الجسم.</span></div>' +
+        '<div class="fq"><b>شحال الضريبة؟</b><span>الضريبة كتحسب على القوة الجبائية فالبطاقة الرمادية. رسوم نقل الملكية والخطوات فدليل المشتري.</span></div>' +
+      '</div>' +
       '<div class="sec" style="padding-bottom:0"><div class="sec-head"><h2 style="font-size:18px">إعلانات مشابهة</h2><a class="more" href="results.html">شوف كاملين</a></div>' +
         '<div class="list">' + others.map(rowHTML).join('') + '</div></div>';
     var wa = document.getElementById('ctaWa');
     if (wa) wa.href = waLink(l);
     document.title = l.brand + ' ' + l.model + ' ' + l.year + ' — طوموبيلات الجهة';
+
+    var sb = document.getElementById('shareBtn');
+    if (sb) sb.addEventListener('click', function(){
+      var url = location.origin + location.pathname + '?id=' + l.id;
+      var title = l.brand + ' ' + l.model + ' ' + l.year + ' — طوموبيلات الجهة';
+      if (navigator.share){
+        navigator.share({title: title, text: title, url: url}).catch(function(){});
+        return;
+      }
+      var fb = document.getElementById('shareFallback');
+      if (fb) fb.hidden = false;
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          var cb = document.getElementById('copyBtn');
+          if (cb) cb.textContent = 'تنسخ الرابط';
+        }).catch(function(){});
+      }
+    });
+    var cb2 = document.getElementById('copyBtn');
+    if (cb2) cb2.addEventListener('click', function(){
+      var inp = document.getElementById('shareUrl');
+      if (!inp) return;
+      inp.select(); inp.setSelectionRange(0, 99999);
+      try{ document.execCommand('copy'); }catch(e){}
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).catch(function(){});
+      cb2.textContent = 'تنسخ الرابط';
+    });
   }
 
   /* ---------- favourites page ---------- */
