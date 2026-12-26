@@ -712,3 +712,9 @@ body{background:#0a0a0c}
 .foot-nav a{color:var(--gold);font-weight:700;text-decoration:none}
 .foot-nav a:hover{text-decoration:underline}
 .fav-count[hidden]{display:none}
+
+/* quick filters: one scrolling row, no wrap (user's chosen solution) */
+.hero-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;flex-wrap:nowrap}
+.hero-chips::-webkit-scrollbar{display:none}
+.hero-chips a{flex:0 0 auto;white-space:nowrap}
+@media (max-width:489px){ .hero-chips{justify-content:flex-start} }
