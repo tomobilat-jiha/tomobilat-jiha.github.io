@@ -67,6 +67,8 @@
   var fmt = function(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
   var has = function(v){ return v !== null && v !== undefined && v !== ''; };
   var uniq = function(a){ return a.filter(function(v,i){ return a.indexOf(v) === i; }); };
+  var soldLast = function(a){ return a.slice().sort(function(x,y){ return (x.sold?1:0)-(y.sold?1:0); }); };
+  var specCount = function(l){ return [l.year,l.km,l.fuel,l.gear].filter(has).length; };
   var bodyLabel = function(k){ var b = D.bodies.filter(function(x){return x.key===k;})[0]; return b?b.label:''; };
   var citySvg = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
   var plural = function(n){ return n === 1 ? '1 إعلان' : (n === 2 ? 'إعلانين' : n + ' إعلانات'); };
@@ -112,10 +114,11 @@
   }
   function rowHTML(l){
     var href = 'car.html?id=' + l.id;
-    return '<article class="car-card" data-id="' + l.id + '">' +
+    return '<article class="car-card' + (l.sold ? ' is-sold' : '') + '" data-id="' + l.id + '">' +
       '<div class="car-media">' +
         '<a class="car-media-link" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + l.photo + '" alt="' + l.brand + ' ' + l.model + '" loading="lazy"></a>' +
         (has(l.city) ? '<span class="car-city">' + citySvg + l.city + '</span>' : '') +
+        (l.sold ? '<span class="sold-badge">مباع</span>' : '') +
         favBtn(l.id) +
       '</div>' +
       '<div class="car-body">' +
@@ -124,7 +127,7 @@
           '<span class="car-price">' + priceHTML(l) + '</span>' +
         '</div>' +
         specList(l) +
-        '<div class="car-actions">' + waBtn(l) +
+        '<div class="car-actions">' + (l.sold ? '<span class="car-sold">تباعت</span>' : waBtn(l)) +
           '<a class="car-more" href="' + href + '">التفاصيل</a></div>' +
       '</div></article>';
   }
@@ -147,7 +150,21 @@
   if (feat){
     var f = D.listings.filter(function(l){return l.featured;})[0] || D.listings[0];
     feat.innerHTML = featHTML(f);
-    document.getElementById('homeList').innerHTML = D.listings.filter(function(l){return l.id!==f.id;}).slice(0,6).map(rowHTML).join('');
+    document.getElementById('homeList').innerHTML = soldLast(D.listings.filter(function(l){return l.id!==f.id;})).slice(0,6).map(rowHTML).join('');
+
+    var wp = document.getElementById('weeklyPicks');
+    if (wp){
+      var hand = (D.weeklyPicks || []).map(function(id){ return D.listings.filter(function(x){ return x.id === id; })[0]; }).filter(Boolean).filter(function(x){ return !x.sold; });
+      var picks = hand.length ? hand.slice(0,5) : D.listings.filter(function(l){
+        return !l.sold && l.photo && has(l.price) && l.price <= 90000 && specCount(l) >= 3;
+      }).sort(function(a,b){ return specCount(b) - specCount(a) || b.price - a.price; }).slice(0,5);
+      var sec = wp.closest('.sec');
+      if (picks.length >= 3){
+        wp.innerHTML = picks.map(rowHTML).join('');
+      } else if (sec){
+        sec.hidden = true;
+      }
+    }
 
     var ccount = countBy('city');
     var cities = sortedKeys(ccount);
@@ -227,7 +244,7 @@
     function draw(){
       var out = sortList(D.listings.filter(match));
       el('resultCount').innerHTML = '<b>الطوموبيلات المعروضة</b> <span>فجهة بني ملال خنيفرة</span>';
-      resList.innerHTML = out.length ? out.map(rowHTML).join('') : '<div class="empty">ما لقيناش طوموبيلة بهاد المواصفات. بدل شي فلتر ولا مسحهم كاملين.</div>';
+      resList.innerHTML = out.length ? soldLast(out).map(rowHTML).join('') : '<div class="empty">ما لقيناش طوموبيلة بهاد المواصفات. بدل شي فلتر ولا مسحهم كاملين.</div>';
     }
     function chipRow(container, values, key, prefix){
       var c = el(container);
@@ -319,6 +336,7 @@
         '<div style="font-size:12.5px;color:#A79E8A">' + l.brand + ' · ' + bodyLabel(l.body) + '</div>' +
         '<h1 style="font-size:23px;margin:2px 0 0">' + l.brand + ' ' + l.model + ' ' + l.year + '</h1>' +
         '<div class="det-price-row"><div class="det-price">' + priceHTML(l) + '</div>' + favBtn(l.id, true) + '</div>' +
+        (l.sold ? '<div class="det-sold">مباع · هاد الطوموبيلة تباعت</div>' : '') +
         '<div class="det-grid">' +
           '<div><b>العام</b>' + l.year + '</div>' +
           '<div><b>الكيلومتراج</b>' + (has(l.km) ? fmt(l.km) + ' كم' : NA) + '</div>' +
@@ -356,7 +374,10 @@
       '<div class="sec" style="padding-bottom:0"><div class="sec-head"><h2 style="font-size:18px">إعلانات مشابهة</h2><a class="more" href="results.html">شوف كاملين</a></div>' +
         '<div class="list">' + others.map(rowHTML).join('') + '</div></div>';
     var wa = document.getElementById('ctaWa');
-    if (wa) wa.href = waLink(l);
+    if (wa){
+      if (l.sold){ wa.removeAttribute('href'); wa.classList.add('is-sold'); wa.textContent = 'هاد الطوموبيلة تباعت'; }
+      else wa.href = waLink(l);
+    }
     document.title = l.brand + ' ' + l.model + ' ' + l.year + ' — طوموبيلات الجهة';
 
     var sb = document.getElementById('shareBtn');
@@ -388,18 +409,45 @@
   }
 
   /* ---------- favourites page ---------- */
+  function favShareBlock(ids){
+    var url = location.origin + location.pathname + '?ids=' + ids.join(',');
+    var msg = 'شوف هاد الطوموبيلات من «طوموبيلات الجهة»: ' + url;
+    return '<div class="fav-share">' +
+      '<b>شارك اللائحة مع شي واحد</b>' +
+      '<span>هاد الرابط كيوّرِي غير الطوموبيلات اللي محفظين، وما كيبدلش المحفوظات ديال اللي كيحلو.</span>' +
+      '<input id="favShareUrl" readonly value="' + url + '">' +
+      '<div class="fav-share-row">' +
+        '<button class="tool-btn" type="button" id="favCopy">نسخ الرابط</button>' +
+        '<a class="tool-btn" id="favWaShare" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">صيفط فواتساب</a>' +
+      '</div></div>';
+  }
   function renderFavs(){
     var box = document.getElementById('favList');
     if (!box) return;
-    var ids = Array.from(savedFavs).map(String);
+    var shared = new URLSearchParams(location.search).get('ids');
+    var sharedIds = shared ? shared.split(',').map(function(x){ return x.trim(); }).filter(Boolean) : null;
+    var ids = sharedIds || Array.from(savedFavs).map(String);
     var cars = ids.map(function(id){
       return D.listings.filter(function(x){ return String(x.id) === id; })[0];
-    }).filter(Boolean).reverse();
-    box.innerHTML = cars.length
+    }).filter(Boolean);
+    if (!sharedIds) cars = cars.reverse();
+    var head = sharedIds
+      ? '<div class="want-note shared-note"><b>لائحة مشتركة</b><span>هاد اللائحة صيفطها ليك شي واحد، ماشي المحفوظات ديالك. إلا حفظت شي طوموبيلة من هنا، كتزيد غير عندك.</span><a class="btn btn-gold" href="favorites.html">شوف المحفوظات ديالي</a></div>'
+      : (cars.length ? favShareBlock(cars.map(function(c){ return c.id; })) : '');
+    box.innerHTML = head + (cars.length
       ? cars.map(rowHTML).join('')
-      : '<div class="fav-empty"><b>ما عندك حتى طوموبيلة محفوظة.</b>' +
+      : '<div class="fav-empty"><b>' + (sharedIds ? 'هاد اللائحة خاوية ولا فيها إعلانات تحيدو.' : 'ما عندك حتى طوموبيلة محفوظة.') + '</b>' +
         '<span>دوس على القلب اللي فوق التصويرة ف أي إعلان، وغادي تلقاها هنا حتى من بعد ما تسد السيت.</span>' +
-        '<a class="btn btn-gold" href="results.html">شوف الإعلانات</a></div>';
+        '<a class="btn btn-gold" href="results.html">شوف الإعلانات</a></div>');
+    var cp = document.getElementById('favCopy');
+    if (cp) cp.addEventListener('click', function(){
+      var inp = document.getElementById('favShareUrl');
+      if (!inp) return;
+      inp.select(); inp.setSelectionRange(0, 99999);
+      try{ document.execCommand('copy'); }catch(e){}
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).catch(function(){});
+      cp.textContent = 'تنسخ الرابط';
+    });
   }
   renderFavs();
 })();

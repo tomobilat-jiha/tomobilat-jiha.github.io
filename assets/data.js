@@ -13,6 +13,7 @@ window.DATA = {
     {key:"pickup", label:"بيك أب", img:"assets/photos/car-8.jpg"},
     {key:"van", label:"فان", img:"assets/photos/car-10.jpg"}
   ],
+  weeklyPicks: [],
   listings: [
     {id:101, brand:"فولكسفاغن", model:"Golf 4", year:2000, price:72000, priceText:null, km:null, fuel:null, gear:null, city:"بني ملال", body:"hatch", photo:"assets/photos/listings/fb-2794178574362865.jpg", posted:"منذ يوم", featured:false, certified:false, adUrl:"https://www.facebook.com/marketplace/item/2794178574362865/", source:"Facebook Marketplace", desc:"بني ملال · الصورة والتفاصيل من البايع."},
     {id:103, brand:"رونو", model:"Clio 4", year:2016, price:108000, priceText:null, km:190000, fuel:"كازوال", gear:null, city:"بني ملال", body:"hatch", photo:"assets/photos/listings/fb-2709535792810166.jpg", posted:"منذ أسبوع", featured:false, certified:false, adUrl:"https://www.facebook.com/marketplace/item/2709535792810166/", source:"Facebook Marketplace", desc:"بني ملال · الصورة والتفاصيل من البايع."},
