@@ -1,35 +1,44 @@
 (function(){
 
   /* ---------- favourites (localStorage, no account) ---------- */
-  var FAV_KEY = 'tj_favs';
-  var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3s-7.2-4.7-7.2-9.6A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.2 3.5c0 4.9-7.2 9.6-7.2 9.6z"/></svg>';
-  function favIds(){
-    try{ var a = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
-      return Array.isArray(a) ? a.filter(function(x){ return typeof x === 'number'; }) : [];
+  var FAV_KEY = 'tomobilat_jiha_favs';
+  var OLD_FAV_KEY = 'tj_favs';
+  var savedFavs = new Set((function(){
+    try{
+      var raw = localStorage.getItem(FAV_KEY);
+      if (raw === null){
+        var old = localStorage.getItem(OLD_FAV_KEY);
+        if (old !== null){ localStorage.setItem(FAV_KEY, old); raw = old; }
+      }
+      var a = JSON.parse(raw || '[]');
+      return Array.isArray(a) ? a.map(String) : [];
     }catch(e){ return []; }
-  }
-  function isFav(id){ return favIds().indexOf(+id) > -1; }
-  function setFav(id, on){
-    var a = favIds(); id = +id; var i = a.indexOf(id);
-    if (on && i < 0) a.push(id);
-    if (!on && i > -1) a.splice(i, 1);
-    try{ localStorage.setItem(FAV_KEY, JSON.stringify(a)); }catch(e){}
+  })());
+  function saveFavs(){
+    try{ localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(savedFavs))); }catch(e){}
     updateFavCount();
   }
+  function isFav(id){ return savedFavs.has(String(id)); }
+  function setFav(id, on){
+    id = String(id);
+    if (on) savedFavs.add(id); else savedFavs.delete(id);
+    saveFavs(); syncFavButtons(id, on);
+  }
   function updateFavCount(){
-    var n = favIds().length, el = document.getElementById('favCount');
+    var n = savedFavs.size, el = document.getElementById('favCount');
     if (el){ el.textContent = n; el.hidden = n === 0; }
   }
   function favBtn(id, inline){
     var on = isFav(id);
     return '<button class="fav-btn' + (inline ? ' fav-inline' : '') + (on ? ' on' : '') + '" type="button" data-fav="' + id +
-      '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="حفظ الطوموبيلة">' + HEART + '</button>';
+      '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="حفظ الطوموبيلة">' + (on ? '\u2665' : '\u2661') + '</button>';
   }
   function syncFavButtons(id, on){
     var all = document.querySelectorAll('.fav-btn[data-fav="' + id + '"]');
     for (var i = 0; i < all.length; i++){
       all[i].classList.toggle('on', on);
       all[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      all[i].textContent = on ? '\u2665' : '\u2661';
     }
   }
   function injectFavLink(){
@@ -38,7 +47,7 @@
     var a = document.createElement('a');
     a.id = 'favLink'; a.className = 'fav-link'; a.href = 'favorites.html';
     a.setAttribute('aria-label', 'المحفوظات');
-    a.innerHTML = HEART + '<span class="fav-count" id="favCount" hidden>0</span>';
+    a.innerHTML = '\u2661<span class="fav-count" id="favCount" hidden>0</span>';
     act.insertBefore(a, act.firstChild);
     updateFavCount();
   }
@@ -46,8 +55,8 @@
     var t = e.target, b = t && t.closest ? t.closest('.fav-btn') : null;
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    var id = +b.getAttribute('data-fav'), on = !isFav(id);
-    setFav(id, on); syncFavButtons(id, on);
+    var id = b.getAttribute('data-fav');
+    setFav(id, !isFav(id));
     if (document.getElementById('favList')) renderFavs();
   });
   injectFavLink();
@@ -103,7 +112,7 @@
   }
   function rowHTML(l){
     var href = 'car.html?id=' + l.id;
-    return '<article class="car-card">' +
+    return '<article class="car-card" data-id="' + l.id + '">' +
       '<div class="car-media">' +
         '<a class="car-media-link" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + l.photo + '" alt="' + l.brand + ' ' + l.model + '" loading="lazy"></a>' +
         (has(l.city) ? '<span class="car-city">' + citySvg + l.city + '</span>' : '') +
@@ -337,9 +346,9 @@
   function renderFavs(){
     var box = document.getElementById('favList');
     if (!box) return;
-    var ids = favIds();
+    var ids = Array.from(savedFavs).map(String);
     var cars = ids.map(function(id){
-      return D.listings.filter(function(x){ return x.id === id; })[0];
+      return D.listings.filter(function(x){ return String(x.id) === id; })[0];
     }).filter(Boolean).reverse();
     box.innerHTML = cars.length
       ? cars.map(rowHTML).join('')
