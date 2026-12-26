@@ -90,7 +90,30 @@
     <div class="sell-body">
       <h2>بيع طوموبيلتك ف 3 خطوات</h2>
       <p>صيفط لينا التصاور والتفاصيل، حنا كنكتبو الإعلان وننشروه، ونتا كتجاوب على اللي كيتصل.</p>
-      <a class="btn btn-gold" href="https://wa.me/212663002764?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%A8%D9%8A%D8%B9%20%D8%B7%D9%88%D9%85%D9%88%D8%A8%D9%8A%D9%84%D8%AA%D9%8A">صيفط لينا فواتساب</a>
+      <form class="sell-form" id="sellForm" novalidate>
+        <div class="sf-row">
+          <label class="sf-field"><span>الماركة</span><input name="make" type="text" placeholder="رونو" autocomplete="off" required></label>
+          <label class="sf-field"><span>الموديل</span><input name="model" type="text" placeholder="Clio 4" autocomplete="off" required></label>
+        </div>
+        <div class="sf-row">
+          <label class="sf-field"><span>السنة</span><input name="year" type="number" inputmode="numeric" min="1950" max="2027" placeholder="2016" required></label>
+          <label class="sf-field"><span>الكيلومتراج</span><input name="km" type="number" inputmode="numeric" min="0" placeholder="120000" required></label>
+        </div>
+        <div class="sf-row">
+          <label class="sf-field"><span>الثمن (درهم)</span><input name="price" type="number" inputmode="numeric" min="0" placeholder="90000" required></label>
+          <label class="sf-field"><span>نوع الكاربيوران</span>
+            <select name="fuel" required>
+              <option value="">اختار</option>
+              <option value="كازوال">كازوال</option>
+              <option value="بنزين">بنزين</option>
+              <option value="هايبرد">هايبرد</option>
+              <option value="كهربائي">كهربائي</option>
+            </select>
+          </label>
+        </div>
+        <p class="sf-hint" id="sfHint">عمّر الخانات الستة وغادي يبان ليك زر واتساب.</p>
+        <a class="btn btn-gold sf-wa" id="sfWa" href="https://wa.me/212663002764" target="_blank" rel="noopener" hidden>صيفط التفاصيل فواتساب</a>
+      </form>
       <div class="sell-steps"><span>1. صوّر</span><span>2. صيفط</span><span>3. ننشرو</span></div>
     </div>
   </div>
@@ -131,5 +154,42 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
+<script>
+(function(){
+  var f=document.getElementById('sellForm'); if(!f) return;
+  var btn=document.getElementById('sfWa'), hint=document.getElementById('sfHint');
+  var PHONE='212663002764', NAMES=['make','model','year','km','price','fuel'];
+  function v(n){var el=f.elements[n]; return el?String(el.value||'').trim():'';}
+  function ready(){
+    for(var i=0;i<NAMES.length;i++){
+      var el=f.elements[NAMES[i]], val=v(NAMES[i]);
+      if(!val) return false;
+      if(el && el.checkValidity && !el.checkValidity()) return false;
+    }
+    return true;
+  }
+  function build(){
+    var lines=['سلام، بغيت نبيع طوموبيلتي ف «طوموبيلات الجهة».',
+      'الماركة: '+v('make'),
+      'الموديل: '+v('model'),
+      'السنة: '+v('year'),
+      'الكيلومتراج: '+v('km')+' كم',
+      'الثمن: '+v('price')+' درهم',
+      'نوع الكاربيوران: '+v('fuel'),
+      'التصاور غادي نصيفطهم فهاد المحادثة.'];
+    return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(lines.join('\n'));
+  }
+  function sync(){
+    var ok=ready();
+    if(ok){ btn.href=build(); btn.hidden=false; hint.hidden=true; }
+    else { btn.hidden=true; hint.hidden=false; }
+  }
+  f.addEventListener('input',sync);
+  f.addEventListener('change',sync);
+  f.addEventListener('submit',function(e){e.preventDefault();sync();});
+  btn.addEventListener('click',function(e){ if(!ready()){e.preventDefault();return;} btn.href=build(); });
+  sync();
+})();
+</script>
 </body>
 </html>

@@ -1,4 +1,57 @@
 (function(){
+
+  /* ---------- favourites (localStorage, no account) ---------- */
+  var FAV_KEY = 'tj_favs';
+  var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3s-7.2-4.7-7.2-9.6A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.2 3.5c0 4.9-7.2 9.6-7.2 9.6z"/></svg>';
+  function favIds(){
+    try{ var a = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+      return Array.isArray(a) ? a.filter(function(x){ return typeof x === 'number'; }) : [];
+    }catch(e){ return []; }
+  }
+  function isFav(id){ return favIds().indexOf(+id) > -1; }
+  function setFav(id, on){
+    var a = favIds(); id = +id; var i = a.indexOf(id);
+    if (on && i < 0) a.push(id);
+    if (!on && i > -1) a.splice(i, 1);
+    try{ localStorage.setItem(FAV_KEY, JSON.stringify(a)); }catch(e){}
+    updateFavCount();
+  }
+  function updateFavCount(){
+    var n = favIds().length, el = document.getElementById('favCount');
+    if (el){ el.textContent = n; el.hidden = n === 0; }
+  }
+  function favBtn(id, inline){
+    var on = isFav(id);
+    return '<button class="fav-btn' + (inline ? ' fav-inline' : '') + (on ? ' on' : '') + '" type="button" data-fav="' + id +
+      '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="حفظ الطوموبيلة">' + HEART + '</button>';
+  }
+  function syncFavButtons(id, on){
+    var all = document.querySelectorAll('.fav-btn[data-fav="' + id + '"]');
+    for (var i = 0; i < all.length; i++){
+      all[i].classList.toggle('on', on);
+      all[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function injectFavLink(){
+    var act = document.querySelector('.head-actions');
+    if (!act || document.getElementById('favLink')) return;
+    var a = document.createElement('a');
+    a.id = 'favLink'; a.className = 'fav-link'; a.href = 'favorites.html';
+    a.setAttribute('aria-label', 'المحفوظات');
+    a.innerHTML = HEART + '<span class="fav-count" id="favCount" hidden>0</span>';
+    act.insertBefore(a, act.firstChild);
+    updateFavCount();
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target, b = t && t.closest ? t.closest('.fav-btn') : null;
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var id = +b.getAttribute('data-fav'), on = !isFav(id);
+    setFav(id, on); syncFavButtons(id, on);
+    if (document.getElementById('favList')) renderFavs();
+  });
+  injectFavLink();
+
   var D = window.DATA;
   var NA = 'غير مذكور';
   var BRAND_LOGOS = {"داسيا": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M0 8.646v2.23h8.252v2.248H0v2.23h9.112a.62.62 0 00.489-.201L12 12.819l2.399 2.334a.62.62 0 00.49.201H24v-2.23h-8.252v-2.248H24v-2.23h-9.112a.62.62 0 00-.489.201L12 11.181 9.601 8.847a.62.62 0 00-.49-.201Z\"/></svg>", "رونو": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M17.463 11.99l-4.097-7.692-.924 1.707 3.213 5.985-5.483 10.283L4.69 11.99 11.096 0H9.27L2.882 11.99 9.269 24h1.807zm3.655 0L14.711 0h-1.807L6.517 11.99l4.117 7.712.904-1.707-3.193-6.005 5.463-10.263L19.29 11.99 12.904 24h1.807Z\"/></svg>", "فولكسفاغن": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 0C5.36 0 0 5.36 0 12S5.36 24 12 24 24 18.64 24 12 18.64 0 12 0M12 1.41C13.2 1.41 14.36 1.63 15.43 2L12.13 9.13C12.09 9.17 12.09 9.26 12 9.26S11.91 9.17 11.87 9.13L8.57 2C9.64 1.63 10.8 1.42 12 1.42M6.9 2.74L10.72 10.97C10.8 11.14 10.89 11.19 11 11.19H13C13.12 11.19 13.2 11.14 13.29 10.97L17.06 2.74C18.64 3.64 20 4.93 20.96 6.47L15.6 16.84C15.56 16.93 15.5 16.97 15.47 16.97C15.39 16.97 15.39 16.89 15.34 16.84L13.29 12.3C13.2 12.13 13.12 12.09 13 12.09H11C10.89 12.09 10.8 12.13 10.71 12.3L8.66 16.84C8.61 16.89 8.62 16.97 8.53 16.97C8.44 16.97 8.44 16.89 8.4 16.84L3 6.47C3.94 4.93 5.32 3.64 6.9 2.74M2.06 8.53L8.23 20.53C8.31 20.7 8.4 20.83 8.62 20.83C8.83 20.83 8.91 20.7 9 20.53L11.87 14.14C11.91 14.06 11.96 14 12 14C12.09 14 12.09 14.1 12.13 14.14L15.04 20.53C15.13 20.7 15.21 20.83 15.43 20.83C15.64 20.83 15.73 20.7 15.81 20.53L22 8.53C22.37 9.6 22.59 10.76 22.59 12C22.54 17.79 17.79 22.59 12 22.59C6.21 22.59 1.46 17.79 1.46 12C1.46 10.8 1.67 9.65 2.06 8.53Z\"/></svg>"};
@@ -41,7 +94,7 @@
   }
   function rowHTML(l){
     return '<div class="row">' +
-      '<div class="row-media"><img src="' + l.photo + '" alt="' + l.brand + ' ' + l.model + '" loading="lazy"></div>' +
+      '<div class="row-media"><img src="' + l.photo + '" alt="' + l.brand + ' ' + l.model + '" loading="lazy">' + favBtn(l.id) + '</div>' +
       '<div class="row-body">' +
         '<a class="row-hit" href="car.html?id=' + l.id + '">' +
           '<div class="row-title">' + l.brand + ' ' + l.model + ' ' + l.year + '</div>' +
@@ -207,18 +260,40 @@
     draw();
   }
 
+  /* ---------- similar listings ---------- */
+  function similarListings(cur, all){
+    var pool = all.filter(function(x){ return x.id !== cur.id; });
+    function score(x){
+      var s = 0;
+      if (cur.brand && x.brand === cur.brand) s += 1000;
+      if (cur.price && x.price) s += Math.max(0, 500 - Math.abs(x.price - cur.price) / cur.price * 1000);
+      if (cur.body && x.body === cur.body) s += 200;
+      return s;
+    }
+    pool.sort(function(a,b){ return (score(b) - score(a)) || (b.id - a.id); });
+    var seen = {}, out = [];
+    seen[cur.brand + '|' + cur.model + '|' + cur.year] = 1;
+    pool.forEach(function(x){
+      var k = x.brand + '|' + x.model + '|' + x.year;
+      if (seen[k]) return;
+      seen[k] = 1;
+      out.push(x);
+    });
+    return out.slice(0, 4);
+  }
+
   /* ---------- detail ---------- */
   var det = document.getElementById('detail');
   if (det){
     var id = +(new URLSearchParams(location.search).get('id') || D.listings[0].id);
     var l = D.listings.filter(function(x){return x.id === id;})[0] || D.listings[0];
-    var others = D.listings.filter(function(x){return x.id !== l.id;}).slice(0,2);
+    var others = similarListings(l, D.listings);
     det.innerHTML =
       '<div class="det-media"><img id="mainPhoto" src="' + l.photo + '" alt="' + l.brand + ' ' + l.model + '"></div>' +
       '<div class="det-card" style="margin-top:12px">' +
         '<div style="font-size:12.5px;color:#A79E8A">' + l.brand + ' · ' + bodyLabel(l.body) + '</div>' +
         '<h1 style="font-size:23px;margin:2px 0 0">' + l.brand + ' ' + l.model + ' ' + l.year + '</h1>' +
-        '<div class="det-price">' + priceHTML(l) + '</div>' +
+        '<div class="det-price-row"><div class="det-price">' + priceHTML(l) + '</div>' + favBtn(l.id, true) + '</div>' +
         '<div class="det-grid">' +
           '<div><b>العام</b>' + l.year + '</div>' +
           '<div><b>الكيلومتراج</b>' + (has(l.km) ? fmt(l.km) + ' كم' : NA) + '</div>' +
@@ -228,7 +303,7 @@
           '<div><b>المصدر</b>Facebook Marketplace' + (l.adUrl ? '<br><a class="src-link" href="' + l.adUrl + '" target="_blank" rel="noopener noreferrer">رابط الإعلان</a>' : '') + '</div>' +
         '</div>' +
       '</div>' +
-      '<p class="warn-line">ما تصيفطش العربون بلا ما تشوف الطوموبيل والأوراق بعينيك</p>' +
+      '<p class="warn-line">لا تخلص عربون قبل ما تشوف الطوموبيل وتدير الفحص عند ميكانيسيان</p>' +
       '<div class="det-card" style="margin-top:12px"><h3 style="font-size:16px;margin-bottom:6px">الوصف</h3>' +
         '<p style="margin:0;font-size:14px;color:#C4BAA4">' + l.desc + '</p>' +
         '<div class="spec-row" style="margin-top:10px">' + spec(l.city) + (has(l.posted) ? spec(l.posted, true) : '') + '</div></div>' +
@@ -237,10 +312,26 @@
         '<p style="font-size:12.5px;color:#A79E8A;margin:10px 0 0">صيفط لينا واتساب على «طوموبيلات الجهة» ونتا عارف الثمن والتفاصيل، وحنا كنوصلوك مع مول الطوموبيلة. تأكد من الثمن والكيلومتراج قبل الشرا.</p></div>' +
       '<div class="tips" style="margin-top:12px"><h3>نصائح قبل ما تشري</h3><ul style="margin:6px 0 0;padding-inline-start:18px">' +
         '<li>شوف الكارت غريز والكيلومتراج بعينيك.</li><li>دير الفحص فميكانيسيان اللي كتختار.</li><li>ما تخلصش شي درهم قبل العقد والتوقيع.</li></ul></div>' +
-      '<div class="sec" style="padding-bottom:0"><div class="sec-head"><h2 style="font-size:18px">طوموبيلات أخرى</h2><a class="more" href="results.html">شوف كاملين</a></div>' +
+      '<div class="sec" style="padding-bottom:0"><div class="sec-head"><h2 style="font-size:18px">إعلانات مشابهة</h2><a class="more" href="results.html">شوف كاملين</a></div>' +
         '<div class="list">' + others.map(rowHTML).join('') + '</div></div>';
     var wa = document.getElementById('ctaWa');
     if (wa) wa.href = waLink(l);
     document.title = l.brand + ' ' + l.model + ' ' + l.year + ' — طوموبيلات الجهة';
   }
+
+  /* ---------- favourites page ---------- */
+  function renderFavs(){
+    var box = document.getElementById('favList');
+    if (!box) return;
+    var ids = favIds();
+    var cars = ids.map(function(id){
+      return D.listings.filter(function(x){ return x.id === id; })[0];
+    }).filter(Boolean).reverse();
+    box.innerHTML = cars.length
+      ? cars.map(rowHTML).join('')
+      : '<div class="fav-empty"><b>ما عندك حتى طوموبيلة محفوظة.</b>' +
+        '<span>دوس على القلب اللي فوق التصويرة ف أي إعلان، وغادي تلقاها هنا حتى من بعد ما تسد السيت.</span>' +
+        '<a class="btn btn-gold" href="results.html">شوف الإعلانات</a></div>';
+  }
+  renderFavs();
 })();
