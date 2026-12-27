@@ -2,103 +2,109 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tomobilat-jiha.github.io/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://tomobilat-jiha.github.io/results.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://tomobilat-jiha.github.io/cars/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://tomobilat-jiha.github.io/results.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tomobilat-jiha.github.io/guide.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://tomobilat-jiha.github.io/faq.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://tomobilat-jiha.github.io/wanted.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://tomobilat-jiha.github.io/how.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://tomobilat-jiha.github.io/car.html?id=101</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://tomobilat-jiha.github.io/car/101/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tomobilat-jiha.github.io/car.html?id=103</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://tomobilat-jiha.github.io/car/103/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tomobilat-jiha.github.io/car.html?id=104</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://tomobilat-jiha.github.io/car/104/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tomobilat-jiha.github.io/car.html?id=105</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://tomobilat-jiha.github.io/car/105/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tomobilat-jiha.github.io/car.html?id=106</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://tomobilat-jiha.github.io/car/106/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tomobilat-jiha.github.io/car.html?id=107</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://tomobilat-jiha.github.io/car/107/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tomobilat-jiha.github.io/car.html?id=108</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://tomobilat-jiha.github.io/car/108/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tomobilat-jiha.github.io/car.html?id=109</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://tomobilat-jiha.github.io/car/109/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tomobilat-jiha.github.io/car.html?id=110</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://tomobilat-jiha.github.io/car/110/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tomobilat-jiha.github.io/car.html?id=111</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://tomobilat-jiha.github.io/car/111/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tomobilat-jiha.github.io/car.html?id=112</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://tomobilat-jiha.github.io/car/112/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

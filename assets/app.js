@@ -45,7 +45,7 @@
     var act = document.querySelector('.head-actions');
     if (!act || document.getElementById('favLink')) return;
     var a = document.createElement('a');
-    a.id = 'favLink'; a.className = 'fav-link'; a.href = 'favorites.html';
+    a.id = 'favLink'; a.className = 'fav-link'; a.href = '/favorites.html';
     a.setAttribute('aria-label', 'المحفوظات');
     a.innerHTML = '\u2661<span class="fav-count" id="favCount" hidden>0</span>';
     act.insertBefore(a, act.firstChild);
@@ -113,7 +113,7 @@
     return '<ul class="car-specs">' + items.map(function(t){ return '<li class="spec">' + t + '</li>'; }).join('') + '</ul>';
   }
   function rowHTML(l){
-    var href = 'car.html?id=' + l.id;
+    var href = '/car/' + l.id + '/';
     return '<article class="car-card' + (l.sold ? ' is-sold' : '') + '" data-id="' + l.id + '">' +
       '<div class="car-media">' +
         '<a class="car-media-link" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + l.photo + '" alt="' + l.brand + ' ' + l.model + '" loading="lazy"></a>' +
@@ -136,7 +136,7 @@
       '<div class="feat-media"><img src="' + l.photo + '" alt="' + l.brand + ' ' + l.model + '">' +
         '<span class="ribbon">★ مختارة هاد الأسبوع</span></div>' +
       '<div class="feat-body">' +
-        '<h3><a class="row-hit" href="car.html?id=' + l.id + '">' + l.brand + ' ' + l.model + ' ' + l.year + '</a></h3>' +
+        '<h3><a class="row-hit" href="/car/' + l.id + '/">' + l.brand + ' ' + l.model + ' ' + l.year + '</a></h3>' +
         '<div class="feat-price">' + priceHTML(l) + '</div>' +
         specs(l) +
         '<p style="font-size:13px;color:#C4BAA4;margin:10px 0 0">' + l.desc.slice(0, 96) + '…</p>' +
@@ -361,9 +361,9 @@
           siteWa('السلام عليكم، بخصوص الطوموبيلة ' + l.brand + ' ' + l.model + ' ' + l.year + ' (رقم ' + l.id + ') فالموقع: تباعت. عافاك حيّد الإعلان.') + '">تباع / حيّد الإعلان</a>' +
       '</div>' +
       '<div class="share-fb" id="shareFallback" hidden>' +
-        '<input id="shareUrl" readonly value="' + (location.origin + location.pathname + '?id=' + l.id) + '">' +
+        '<input id="shareUrl" readonly value="' + (location.origin + '/car/' + l.id + '/') + '">' +
         '<div class="share-fb-row"><button class="tool-btn" type="button" id="copyBtn">نسخ الرابط</button>' +
-        '<a class="tool-btn" id="shareWaLink" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(l.brand + ' ' + l.model + ' ' + l.year + ' — ' + (location.origin + location.pathname + '?id=' + l.id)) + '">صيفط فواتساب</a></div>' +
+        '<a class="tool-btn" id="shareWaLink" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(l.brand + ' ' + l.model + ' ' + l.year + ' — ' + (location.origin + '/car/' + l.id + '/')) + '">صيفط فواتساب</a></div>' +
       '</div>' +
       '<div class="faq-mini">' +
         '<div class="faq-head"><h3>أسئلة كيتسولها المشترين</h3><a href="faq.html">كامل الأسئلة</a></div>' +
@@ -382,7 +382,7 @@
 
     var sb = document.getElementById('shareBtn');
     if (sb) sb.addEventListener('click', function(){
-      var url = location.origin + location.pathname + '?id=' + l.id;
+      var url = location.origin + '/car/' + l.id + '/';
       var title = l.brand + ' ' + l.model + ' ' + l.year + ' — طوموبيلات الجهة';
       if (navigator.share){
         navigator.share({title: title, text: title, url: url}).catch(function(){});
