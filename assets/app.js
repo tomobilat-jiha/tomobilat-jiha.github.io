@@ -69,6 +69,7 @@
   var uniq = function(a){ return a.filter(function(v,i){ return a.indexOf(v) === i; }); };
   var soldLast = function(a){ return a.slice().sort(function(x,y){ return (x.sold?1:0)-(y.sold?1:0); }); };
   var specCount = function(l){ return [l.year,l.km,l.fuel,l.gear].filter(has).length; };
+  var nm = function(l){ return (l.brand + ' ' + l.model + (l.year ? ' ' + l.year : '')).trim(); };
   var bodyLabel = function(k){ var b = D.bodies.filter(function(x){return x.key===k;})[0]; return b?b.label:''; };
   var citySvg = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
   var plural = function(n){ return n === 1 ? '1 إعلان' : (n === 2 ? 'إعلانين' : n + ' إعلانات'); };
@@ -98,7 +99,7 @@
     return [bodyLabel(l.body), l.city, l.posted].filter(has).join(' · ');
   }
   function waLink(l){
-    return 'https://wa.me/' + D.phone + '?text=' + encodeURIComponent('السلام عليكم، شفت إعلان ' + l.brand + ' ' + l.model + ' ' + l.year + ' فـ موقع طوموبيلات الجهة، بغيت نعرف التفاصيل.');
+    return 'https://wa.me/' + D.phone + '?text=' + encodeURIComponent('السلام عليكم، شفت إعلان ' + nm(l) + ' فـ موقع طوموبيلات الجهة، بغيت نعرف التفاصيل.');
   }
   function waBtn(l, cls){
     return '<a class="wa-btn' + (cls ? ' ' + cls : '') + '" href="' + waLink(l) + '" target="_blank" rel="noopener">واتساب طوموبيلات الجهة</a>';
@@ -123,7 +124,7 @@
       '</div>' +
       '<div class="car-body">' +
         '<div class="car-top">' +
-          '<h3 class="car-title"><a href="' + href + '">' + l.brand + ' ' + l.model + ' ' + l.year + '</a></h3>' +
+          '<h3 class="car-title"><a href="' + href + '">' + nm(l) + '</a></h3>' +
           '<span class="car-price">' + priceHTML(l) + '</span>' +
         '</div>' +
         specList(l) +
@@ -136,7 +137,7 @@
       '<div class="feat-media"><img src="' + l.photo + '" alt="' + l.brand + ' ' + l.model + '">' +
         '<span class="ribbon">★ مختارة هاد الأسبوع</span></div>' +
       '<div class="feat-body">' +
-        '<h3><a class="row-hit" href="/car/' + l.id + '/">' + l.brand + ' ' + l.model + ' ' + l.year + '</a></h3>' +
+        '<h3><a class="row-hit" href="/car/' + l.id + '/">' + nm(l) + '</a></h3>' +
         '<div class="feat-price">' + priceHTML(l) + '</div>' +
         specs(l) +
         '<p style="font-size:13px;color:#C4BAA4;margin:10px 0 0">' + l.desc.slice(0, 96) + '…</p>' +
@@ -215,7 +216,7 @@
 
     function match(l){
       var q = state.q.trim();
-      if (q && (l.brand + ' ' + l.model + ' ' + l.year + ' ' + l.city + ' ' + bodyLabel(l.body) + ' ' + [l.fuel, l.gear].filter(has).join(' ')).indexOf(q) === -1) return false;
+      if (q && (nm(l) + ' ' + l.city + ' ' + bodyLabel(l.body) + ' ' + [l.fuel, l.gear].filter(has).join(' ')).indexOf(q) === -1) return false;
       if (state.brand && l.brand !== state.brand) return false;
       if (state.fuel && l.fuel !== state.fuel) return false;
       if (state.gear && l.gear !== state.gear) return false;
@@ -334,11 +335,11 @@
       '<div class="det-media"><img id="mainPhoto" src="' + l.photo + '" alt="' + l.brand + ' ' + l.model + '"></div>' +
       '<div class="det-card" style="margin-top:12px">' +
         '<div style="font-size:12.5px;color:#A79E8A">' + l.brand + ' · ' + bodyLabel(l.body) + '</div>' +
-        '<h1 style="font-size:23px;margin:2px 0 0">' + l.brand + ' ' + l.model + ' ' + l.year + '</h1>' +
+        '<h1 style="font-size:23px;margin:2px 0 0">' + nm(l) + '</h1>' +
         '<div class="det-price-row"><div class="det-price">' + priceHTML(l) + '</div>' + favBtn(l.id, true) + '</div>' +
         (l.sold ? '<div class="det-sold">مباع · هاد الطوموبيلة تباعت</div>' : '') +
         '<div class="det-grid">' +
-          '<div><b>العام</b>' + l.year + '</div>' +
+          '<div><b>العام</b>' + (l.year || NA) + '</div>' +
           '<div><b>الكيلومتراج</b>' + (has(l.km) ? fmt(l.km) + ' كم' : NA) + '</div>' +
           '<div><b>الوقود</b>' + (has(l.fuel) ? l.fuel : NA) + '</div>' +
           '<div><b>البواط</b>' + (has(l.gear) ? l.gear : NA) + '</div>' +
@@ -358,12 +359,12 @@
       '<div class="car-tools">' +
         '<button class="tool-btn" type="button" id="shareBtn">مشاركة الإعلان</button>' +
         '<a class="tool-btn sold" id="soldBtn" target="_blank" rel="noopener" href="' +
-          siteWa('السلام عليكم، بخصوص الطوموبيلة ' + l.brand + ' ' + l.model + ' ' + l.year + ' (رقم ' + l.id + ') فالموقع: تباعت. عافاك حيّد الإعلان.') + '">تباع / حيّد الإعلان</a>' +
+          siteWa('السلام عليكم، بخصوص الطوموبيلة ' + nm(l) + ' (رقم ' + l.id + ') فالموقع: تباعت. عافاك حيّد الإعلان.') + '">تباع / حيّد الإعلان</a>' +
       '</div>' +
       '<div class="share-fb" id="shareFallback" hidden>' +
         '<input id="shareUrl" readonly value="' + (location.origin + '/car/' + l.id + '/') + '">' +
         '<div class="share-fb-row"><button class="tool-btn" type="button" id="copyBtn">نسخ الرابط</button>' +
-        '<a class="tool-btn" id="shareWaLink" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(l.brand + ' ' + l.model + ' ' + l.year + ' — ' + (location.origin + '/car/' + l.id + '/')) + '">صيفط فواتساب</a></div>' +
+        '<a class="tool-btn" id="shareWaLink" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(nm(l) + ' — ' + (location.origin + '/car/' + l.id + '/')) + '">صيفط فواتساب</a></div>' +
       '</div>' +
       '<div class="faq-mini">' +
         '<div class="faq-head"><h3>أسئلة كيتسولها المشترين</h3><a href="faq.html">كامل الأسئلة</a></div>' +
@@ -378,12 +379,12 @@
       if (l.sold){ wa.removeAttribute('href'); wa.classList.add('is-sold'); wa.textContent = 'هاد الطوموبيلة تباعت'; }
       else wa.href = waLink(l);
     }
-    document.title = l.brand + ' ' + l.model + ' ' + l.year + ' — طوموبيلات الجهة';
+    document.title = nm(l) + ' — طوموبيلات الجهة';
 
     var sb = document.getElementById('shareBtn');
     if (sb) sb.addEventListener('click', function(){
       var url = location.origin + '/car/' + l.id + '/';
-      var title = l.brand + ' ' + l.model + ' ' + l.year + ' — طوموبيلات الجهة';
+      var title = nm(l) + ' — طوموبيلات الجهة';
       if (navigator.share){
         navigator.share({title: title, text: title, url: url}).catch(function(){});
         return;

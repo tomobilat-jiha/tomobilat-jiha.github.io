@@ -14,6 +14,7 @@ const L = D.listings;
 const has = v => v !== null && v !== undefined && v !== '';
 const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nm = l => (l.brand + ' ' + l.model + (l.year ? ' ' + l.year : '')).trim();
 const bodyLabel = k => (D.bodies.find(b => b.key === k) || {}).label || '';
 const priceTxt = l => has(l.price) ? fmt(l.price) + ' درهم' : (l.priceText || 'الثمن بالتفاوض');
 const priceHTML = l => has(l.price)
@@ -26,7 +27,7 @@ const waSold = l => 'https://wa.me/' + D.phone + '?text=' + encodeURIComponent(
 const urlOf = l => ORIGIN + '/car/' + l.id + '/';
 const imgOf = l => ORIGIN + '/' + String(l.photo || 'assets/photos/hero-user.jpg').replace(/^\.?\//, '');
 const specRow = l => '<div class="spec-row">' +
-  '<span class="spec">' + esc(l.year) + '</span>' +
+  '<span class="spec' + (l.year ? '' : ' na') + '">' + (l.year ? esc(l.year) : 'غير مذكور') + '</span>' +
   '<span class="spec' + (has(l.km) ? '' : ' na') + '">' + (has(l.km) ? fmt(l.km) + ' كم' : 'غير مذكور') + '</span>' +
   '<span class="spec' + (has(l.fuel) ? '' : ' na') + '">' + (has(l.fuel) ? esc(l.fuel) : 'غير مذكور') + '</span>' +
   '<span class="spec alt' + (has(l.gear) ? '' : ' na') + '">' + (has(l.gear) ? esc(l.gear) : 'غير مذكور') + '</span>' +
@@ -89,7 +90,7 @@ const foot = `
 function card(l) {
   return '<article class="car-card' + (l.sold ? ' is-sold' : '') + '">' +
     '<div class="car-media">' +
-      '<a class="car-media-link" href="/car/' + l.id + '/" tabindex="-1" aria-hidden="true"><img src="/' + esc(String(l.photo).replace(/^\.?\//, '')) + '" alt="' + esc(l.brand + ' ' + l.model + ' ' + l.year) + '" loading="lazy"></a>' +
+      '<a class="car-media-link" href="/car/' + l.id + '/" tabindex="-1" aria-hidden="true"><img src="/' + esc(String(l.photo).replace(/^\.?\//, '')) + '" alt="' + esc(nm(l)) + '" loading="lazy"></a>' +
       (has(l.city) ? '<span class="car-city">' + esc(l.city) + '</span>' : '') +
       (l.sold ? '<span class="sold-badge">مباع</span>' : '') +
     '</div>' +
@@ -104,8 +105,8 @@ function card(l) {
 }
 
 function carPage(l, others) {
-  const title = l.brand + ' ' + l.model + ' ' + l.year + ' ف' + l.city + ' — طوموبيلات الجهة';
-  const bits = [l.brand + ' ' + l.model + ' ' + l.year, 'ف' + l.city, priceTxt(l)];
+  const title = nm(l) + ' ف' + l.city + ' — طوموبيلات الجهة';
+  const bits = [nm(l), 'ف' + l.city, priceTxt(l)];
   if (has(l.km)) bits.push(fmt(l.km) + ' كم');
   if (has(l.fuel)) bits.push(l.fuel);
   if (has(l.gear)) bits.push(l.gear);
@@ -113,10 +114,10 @@ function carPage(l, others) {
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Vehicle',
-    name: l.brand + ' ' + l.model + ' ' + l.year,
+    name: nm(l),
     brand: { '@type': 'Brand', name: l.brand },
     model: l.model,
-    vehicleModelDate: String(l.year),
+    vehicleModelDate: l.year ? String(l.year) : undefined,
     image: imgOf(l),
     description: desc,
     url: urlOf(l),
@@ -136,16 +137,16 @@ function carPage(l, others) {
   if (has(l.gear)) ld.vehicleTransmission = l.gear;
   if (has(l.body)) ld.bodyType = bodyLabel(l.body);
 
-  const body = head(title, desc, urlOf(l), '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>\n') + `
+  const body = head(title, desc, urlOf(l), '<script type="application/ld+json">' + JSON.stringify(ld, (k, v) => v === undefined ? undefined : v) + '</script>\n') + `
   <nav class="crumbs" style="font-size:12.5px;color:#A79E8A;margin:0 0 10px"><a href="../../index.html">الرئيسية</a> · <a href="../../cars/">كل الطوموبيلات</a> · <span>${esc(l.brand + ' ' + l.model)}</span></nav>
-  <div class="det-media"><img src="../../${esc(String(l.photo).replace(/^\.?\//, ''))}" alt="${esc(l.brand + ' ' + l.model + ' ' + l.year + ' ف' + l.city)}" width="800" height="520"></div>
+  <div class="det-media"><img src="../../${esc(String(l.photo).replace(/^\.?\//, ''))}" alt="${esc(nm(l) + ' ف' + l.city)}" width="800" height="520"></div>
   <div class="det-card" style="margin-top:12px">
     <div style="font-size:12.5px;color:#A79E8A">${esc(l.brand)} · ${esc(bodyLabel(l.body))}</div>
-    <h1 style="font-size:23px;margin:2px 0 0">${esc(l.brand + ' ' + l.model + ' ' + l.year)}</h1>
+    <h1 style="font-size:23px;margin:2px 0 0">${esc(nm(l))}</h1>
     <div class="det-price-row"><div class="det-price">${priceHTML(l)}</div><button class="fav-btn fav-inline" type="button" data-fav="${l.id}" aria-pressed="false" aria-label="حفظ الطوموبيلة">&#9825;</button></div>
     ${l.sold ? '<div class="det-sold">مباع · هاد الطوموبيلة تباعت</div>' : ''}
     <div class="det-grid">
-      <div><b>العام</b>${esc(l.year)}</div>
+      <div><b>العام</b>${l.year ? esc(l.year) : 'غير مذكور'}</div>
       <div><b>الكيلومتراج</b>${has(l.km) ? fmt(l.km) + ' كم' : 'غير مذكور'}</div>
       <div><b>الوقود</b>${has(l.fuel) ? esc(l.fuel) : 'غير مذكور'}</div>
       <div><b>البواط</b>${has(l.gear) ? esc(l.gear) : 'غير مذكور'}</div>
@@ -178,6 +179,9 @@ function carPage(l, others) {
   return body;
 }
 
+/* ---- legacy ids: old /car/101..112 links redirect to the renumbered pages ---- */
+const LEGACY = { 101: 1, 103: 3, 104: 4, 105: 5, 106: 6, 107: 7, 108: 8, 109: 9, 110: 10, 111: 11, 112: 12 };
+
 /* ---- write car pages ---- */
 let n = 0;
 for (const l of L) {
@@ -185,14 +189,37 @@ for (const l of L) {
   fs.mkdirSync(dir, { recursive: true });
   const pool = L.filter(x => x.id !== l.id)
     .sort((a, b) => ((b.brand === l.brand) - (a.brand === l.brand)) || ((b.body === l.body) - (a.body === l.body)) || (b.id - a.id));
-  const seen = new Set([l.brand + l.model + l.year]);
+  const seen = new Set([nm(l)]);
   const others = pool.filter(x => {
-    const k = x.brand + x.model + x.year;
+    const k = nm(x);
     if (seen.has(k)) return false;
     seen.add(k); return true;
   }).slice(0, 4);
   fs.writeFileSync(path.join(dir, 'index.html'), carPage(l, others), 'utf8');
   n++;
+}
+
+/* ---- legacy redirect stubs ---- */
+for (const [oldId, newId] of Object.entries(LEGACY)) {
+  const dir = path.join(ROOT, 'car', String(oldId));
+  fs.mkdirSync(dir, { recursive: true });
+  const to = ORIGIN + '/car/' + newId + '/';
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${to}">
+<meta http-equiv="refresh" content="0; url=/car/${newId}/">
+<title>هاد الإعلان تحول — طوموبيلات الجهة</title>
+</head>
+<body style="font-family:Tajawal,sans-serif;background:#0d1a13;color:#F3EADA;text-align:center;padding:40px 20px">
+<p>هاد الإعلان تحول لبلاصة أخرى.</p>
+<p><a style="color:#E3A93C;font-weight:700" href="/car/${newId}/">شوف الطوموبيلة</a></p>
+<script>location.replace('/car/${newId}/');</script>
+</body>
+</html>
+`, 'utf8');
 }
 
 /* ---- static all-cars index ---- */
