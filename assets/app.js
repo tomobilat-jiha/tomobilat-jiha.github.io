@@ -344,7 +344,7 @@
           '<div><b>الوقود</b>' + (has(l.fuel) ? l.fuel : NA) + '</div>' +
           '<div><b>البواط</b>' + (has(l.gear) ? l.gear : NA) + '</div>' +
           '<div><b>المدينة</b>' + l.city + '</div>' +
-          '<div><b>المصدر</b>Facebook Marketplace' + (l.adUrl ? '<br><a class="src-link" href="' + l.adUrl + '" target="_blank" rel="noopener noreferrer">رابط الإعلان</a>' : '') + '</div>' +
+          '<div><b>المصدر</b>' + (l.source || 'Facebook Marketplace') + (l.adUrl ? '<br><a class="src-link" href="' + l.adUrl + '" target="_blank" rel="noopener noreferrer">رابط الإعلان</a>' : '') + '</div>' +
         '</div>' +
       '</div>' +
       '<p class="warn-line">لا تخلص عربون قبل ما تشوف الطوموبيل وتدير الفحص عند ميكانيسيان</p>' +

@@ -151,7 +151,7 @@ function carPage(l, others) {
       <div><b>الوقود</b>${has(l.fuel) ? esc(l.fuel) : 'غير مذكور'}</div>
       <div><b>البواط</b>${has(l.gear) ? esc(l.gear) : 'غير مذكور'}</div>
       <div><b>المدينة</b>${esc(l.city)}</div>
-      <div><b>المصدر</b>Facebook Marketplace${l.adUrl ? '<br><a class="src-link" href="' + esc(l.adUrl) + '" target="_blank" rel="noopener noreferrer">رابط الإعلان</a>' : ''}</div>
+      <div><b>المصدر</b>${esc(l.source || 'Facebook Marketplace')}${l.adUrl ? '<br><a class="src-link" href="' + esc(l.adUrl) + '" target="_blank" rel="noopener noreferrer">رابط الإعلان</a>' : ''}</div>
     </div>
   </div>
   <p class="warn-line">لا تخلص عربون قبل ما تشوف الطوموبيل وتدير الفحص عند ميكانيسيان</p>
