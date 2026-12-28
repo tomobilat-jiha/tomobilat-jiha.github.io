@@ -334,7 +334,7 @@
     det.innerHTML =
       '<div class="det-media"><img id="mainPhoto" src="' + l.photo + '" alt="' + l.brand + ' ' + l.model + '"></div>' +
       '<div class="det-card" style="margin-top:12px">' +
-        '<div style="font-size:12.5px;color:#A79E8A">' + l.brand + ' · ' + bodyLabel(l.body) + '</div>' +
+        '<div style="font-size:12.5px;color:#A79E8A">' + l.brand + (bodyLabel(l.body) ? ' · ' + bodyLabel(l.body) : '') + '</div>' +
         '<h1 style="font-size:23px;margin:2px 0 0">' + nm(l) + '</h1>' +
         '<div class="det-price-row"><div class="det-price">' + priceHTML(l) + '</div>' + favBtn(l.id, true) + '</div>' +
         (l.sold ? '<div class="det-sold">مباع · هاد الطوموبيلة تباعت</div>' : '') +

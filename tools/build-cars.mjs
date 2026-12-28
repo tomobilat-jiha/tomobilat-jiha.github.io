@@ -141,7 +141,7 @@ function carPage(l, others) {
   <nav class="crumbs" style="font-size:12.5px;color:#A79E8A;margin:0 0 10px"><a href="../../index.html">الرئيسية</a> · <a href="../../cars/">كل الطوموبيلات</a> · <span>${esc(l.brand + ' ' + l.model)}</span></nav>
   <div class="det-media"><img src="../../${esc(String(l.photo).replace(/^\.?\//, ''))}" alt="${esc(nm(l) + ' ف' + l.city)}" width="800" height="520"></div>
   <div class="det-card" style="margin-top:12px">
-    <div style="font-size:12.5px;color:#A79E8A">${esc(l.brand)} · ${esc(bodyLabel(l.body))}</div>
+    <div style="font-size:12.5px;color:#A79E8A">${esc(l.brand)}${bodyLabel(l.body) ? ' · ' + esc(bodyLabel(l.body)) : ''}</div>
     <h1 style="font-size:23px;margin:2px 0 0">${esc(nm(l))}</h1>
     <div class="det-price-row"><div class="det-price">${priceHTML(l)}</div><button class="fav-btn fav-inline" type="button" data-fav="${l.id}" aria-pressed="false" aria-label="حفظ الطوموبيلة">&#9825;</button></div>
     ${l.sold ? '<div class="det-sold">مباع · هاد الطوموبيلة تباعت</div>' : ''}
